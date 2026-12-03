@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tab Ark – A tab saver that keeps backups</title>
-<meta name="description" content="Save Chrome tabs in one click without losing them. Automatic local snapshots, a 7-day trash, and OneTab import. Everything stays on your device. Free.">
+<title>Tab Ark: save Chrome tabs and never lose them (OneTab alternative with backups)</title>
+<meta name="description" content="Tab Ark saves your Chrome tabs in one click and keeps automatic backups, so a crash or update can't wipe the list. OneTab import, 7-day trash, free, no account.">
+<link rel="canonical" href="https://markobonna.github.io/tab-ark/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tab Ark: save Chrome tabs and never lose them">
+<meta property="og:description" content="A tab saver with automatic local backups, a 7-day trash and OneTab import. Free, private, no account.">
+<meta property="og:url" content="https://markobonna.github.io/tab-ark/">
+<meta property="og:image" content="https://markobonna.github.io/tab-ark/images/saved-tabs.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tab Ark","applicationCategory":"BrowserApplication","operatingSystem":"Chrome, Edge, Firefox","softwareVersion":"1.0.0","description":"A tab saver for Chrome, Edge and Firefox with automatic local backups, a 7-day trash and OneTab import. Everything stays on your device.","url":"https://markobonna.github.io/tab-ark/","downloadUrl":"https://github.com/markobonna/tab-ark/releases/tag/v1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -43,6 +53,12 @@
     padding: 12px 18px; font: inherit; font-weight: 600; text-decoration: none;
   }
   .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; pointer-events: none; }
+  .install { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 26px clamp(18px, 3vw, 34px); margin-bottom: 56px; }
+  .install ol { padding-left: 22px; } .install li { margin: 6px 0; }
+  .install code { background: #eef2f0; padding: 1px 6px; border-radius: 5px; font-size: 0.92em; }
+  .install .small { color: var(--muted); font-size: 14px; }
+  .faq { margin-bottom: 56px; }
+  .faq h3 { margin: 22px 0 4px; font-size: 17px; } .faq p { margin: 0; color: var(--muted); }
   .note { color: var(--muted); font-size: 14px; }
   .hero-shot {
     background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
@@ -72,7 +88,9 @@
 <header>
   <a class="brand" href="./"><img src="icon.png" alt="">Tab Ark</a>
   <nav>
-    <a href="recover-lost-tabs/">Recover lost tabs</a>
+    <a href="#install">Install</a>
+    <a href="restore-chrome-tabs/">Restore Chrome tabs</a>
+    <a href="recover-lost-tabs/">OneTab &amp; Session Buddy</a>
     <a href="privacy/">Privacy policy</a>
   </nav>
 </header>
@@ -82,8 +100,8 @@
       <h1>Save your tabs, and keep a backup.</h1>
       <p class="lede">Tab Ark is a Chrome extension that saves open tabs in one click, then closes them to free up memory. It is built so that list does not silently disappear after a crash, a restart, or an update.</p>
       <div class="cta">
-        <span class="btn" role="link" aria-disabled="true">Add to Chrome</span>
-        <span class="note">Coming soon on the Chrome Web Store.</span>
+        <a class="btn" href="#install">Download Tab Ark 1.0.0</a>
+        <span class="note">Free. Manual install for Chrome, Edge and Brave today; store listings are coming.</span>
       </div>
     </div>
     <figure class="hero-shot">
@@ -92,6 +110,36 @@
   </section>
 
   <p class="free-banner">Tab Ark is free. Everything listed here stays on this device. There is no account and no server.</p>
+
+  <section class="install" id="install">
+    <h2>Install Tab Ark (v1.0.0)</h2>
+    <p>Tab Ark is not on the Chrome Web Store yet, so for now you install it by hand. It takes about a minute. Store versions are coming; the manual install has <strong>no automatic updates</strong> until then.</p>
+    <p><a class="btn" href="https://github.com/markobonna/tab-ark/releases/download/v1.0.0/tab-ark-chrome-edge-1.0.0.zip">Download for Chrome / Edge / Brave (zip)</a></p>
+    <ol>
+      <li><strong>Download</strong> the zip above and <strong>unzip it into a folder you will keep</strong>, for example <code>Documents/TabArk</code>. The browser runs Tab Ark from that folder, so don't move or delete it afterwards.</li>
+      <li>Open <code>chrome://extensions</code> (in Edge: <code>edge://extensions</code>).</li>
+      <li>Turn on <strong>Developer mode</strong>.</li>
+      <li>Click <strong>Load unpacked</strong> and choose the unzipped folder, the one that contains <code>manifest.json</code>.</li>
+      <li>Pin Tab Ark from the puzzle-piece menu. Press <code>Alt+Shift+S</code> to save the current window.</li>
+    </ol>
+    <p class="small">Chrome may show a "Disable developer mode extensions" prompt at startup on some Windows setups. Keep the extension enabled. Requires Chrome 116 or newer. Checksums are in the release.</p>
+    <p><strong>Firefox (experimental):</strong> <a href="https://github.com/markobonna/tab-ark/releases/download/v1.0.0/tab-ark-firefox-1.0.0.zip">download the Firefox zip</a>, open <code>about:debugging#/runtime/this-firefox</code> and use <strong>Load Temporary Add-on</strong>. Firefox removes unsigned add-ons when it restarts, so use this to try Tab Ark, not to store lists you care about, until a signed version is on Firefox Add-ons.</p>
+    <p class="small"><a href="https://github.com/markobonna/tab-ark/releases/tag/v1.0.0">Release notes, checksums and all files on GitHub</a>. Moving from OneTab? Paste its "Export URLs" text into Tab Ark's Import page.</p>
+    <!-- SUPPORT_LINK_PLACEHOLDER: when Revenue Lead sends the pay-what-you-want URL, replace the line below with <a href="URL">Support Tab Ark (pay what you want)</a> -->
+    <p class="small" id="support">Tab Ark stays free. A pay-what-you-want support option is coming.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Lost your tabs? Start here</h2>
+    <h3>How do I restore lost Chrome tabs?</h3>
+    <p>Try <code>Ctrl+Shift+T</code>, then History &rarr; Recently closed, then the Sessions folder. The steps, in order, are in <a href="restore-chrome-tabs/">how to restore lost Chrome tabs after a crash or restart</a>.</p>
+    <h3>OneTab or Session Buddy lost my saved tabs. Can I get them back?</h3>
+    <p>Often yes, if you don't uninstall anything first. See <a href="recover-lost-tabs/">where OneTab and Session Buddy keep their data and what to copy</a>.</p>
+    <h3>Is Tab Ark a OneTab alternative?</h3>
+    <p>It does the same job, saving a window's tabs into a list and closing them, and it can import OneTab's "URL | title" export. The difference is the backups: snapshots every few minutes, a previous good copy, and a 7-day trash.</p>
+    <h3>Does Tab Ark send my tabs anywhere?</h3>
+    <p>No. It has no server, no account and no network access. See the <a href="privacy/">privacy policy</a>.</p>
+  </section>
 
   <h2>What it does</h2>
   <section class="features">
@@ -134,6 +182,9 @@
 </main>
 <footer>
   <span>Tab Ark is an independent project and is not affiliated with OneTab, Session Buddy, Toby, or Google.</span>
+  <a href="restore-chrome-tabs/">Restore Chrome tabs</a>
+  <a href="recover-lost-tabs/">Recover OneTab / Session Buddy tabs</a>
+  <a href="https://github.com/markobonna/tab-ark/releases/tag/v1.0.0">Releases</a>
   <a href="privacy/">Privacy policy</a>
 </footer>
 </body>

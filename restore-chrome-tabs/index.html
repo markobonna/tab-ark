@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to restore lost Chrome tabs after a crash or restart (2026)</title>
+<meta name="description" content="Chrome lost your tabs after a crash, update or restart? Try these in order: Ctrl+Shift+T, Recently closed, Continue where you left off, then the Sessions folder.">
+<link rel="icon" href="../icon.png" type="image/png">
+<link rel="canonical" href="https://markobonna.github.io/tab-ark/restore-chrome-tabs/">
+<style>
+  :root { --bg:#f3f6f4; --paper:#fff; --ink:#1b1f24; --muted:#5b6573; --line:#dce3df; --brand:#1f6f5c; --brand-soft:#e5f2ee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.65; }
+  a { color:var(--brand); }
+  header, footer, main { width:min(820px, calc(100% - 40px)); margin:0 auto; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; gap:16px; }
+  .brand { display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; font-weight:700; font-size:18px; }
+  .brand img { width:36px; height:36px; }
+  nav { display:flex; gap:18px; font-size:15px; } nav a { color:var(--muted); text-decoration:none; }
+  main { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:28px clamp(18px,4vw,44px) 36px; }
+  h1 { font-size:clamp(28px,4.5vw,38px); line-height:1.2; letter-spacing:-0.02em; margin:0 0 12px; }
+  h2 { margin-top:34px; font-size:22px; }
+  code { background:#eef2f0; padding:1px 5px; border-radius:5px; font-size:0.92em; word-break:break-all; }
+  .warn { background:#fff6e5; border:1px solid #f1d9a8; border-radius:12px; padding:14px 18px; }
+  .aside { background:var(--brand-soft); border-radius:12px; padding:14px 18px; margin-top:34px; }
+  .muted { color:var(--muted); font-size:14px; }
+  footer { color:var(--muted); font-size:14px; padding:26px 0 40px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../icon.png" alt="">Tab Ark</a>
+  <nav><a href="../recover-lost-tabs/">OneTab &amp; Session Buddy</a><a href="../privacy/">Privacy policy</a></nav>
+</header>
+<main>
+  <h1>How to restore lost Chrome tabs after a crash or restart</h1>
+  <p>Chrome came back with one empty window, or your tab groups are gone? Most of the time the tabs can still be found. Work through these in order, <strong>from least to most risky</strong>, and stop as soon as your tabs are back.</p>
+
+  <div class="warn">
+    <strong>Before anything else:</strong> don't open and close lots of new tabs, and don't restart Chrome again and again. Chrome's "recently closed" list is short, and each restart can overwrite the session files that hold your lost windows.
+  </div>
+
+  <h2>1. Reopen closed tabs and windows (Ctrl+Shift+T)</h2>
+  <p>Click the Chrome window and press <code>Ctrl+Shift+T</code> (Mac: <code>Cmd+Shift+T</code>). It reopens the last closed tab or window. Each further press goes one step back. A closed window comes back whole, with all its tabs. Incognito windows can't be reopened this way.</p>
+
+  <h2>2. History &rarr; Recently closed</h2>
+  <p>Open the Chrome menu (&#8942;) &rarr; <strong>History</strong>. Under <strong>Recently closed</strong>, closed windows are listed with their tab count, for example "12 tabs". Click one to bring the whole window back. Right-clicking an empty part of the tab strip also offers <strong>Reopen closed tab</strong>.</p>
+
+  <h2>3. After a crash: the "Restore pages?" bubble</h2>
+  <p>If Chrome shut down badly, the next launch shows a <strong>Restore pages?</strong> bubble. Click <strong>Restore</strong>. It's easy to miss and may not come back, so if you dismissed it, steps 1 and 2 still apply.</p>
+
+  <h2>4. Make Chrome restore tabs on every start</h2>
+  <p>Go to <code>chrome://settings/onStartup</code> and choose <strong>Continue where you left off</strong>. Chrome then reopens the pages that were open when it closed, which covers most restarts and updates. It doesn't help once the session is already lost, but it saves you next time.</p>
+
+  <h2>5. Signed-in devices and history</h2>
+  <ul>
+    <li>If you use Chrome sync, open <code>chrome://history</code> and check <strong>Tabs from other devices</strong>. A computer that was still open may have your windows.</li>
+    <li>Your browsing history still lists every page you visited, just not grouped by window. Search <code>chrome://history</code> for a site or a word from the title and reopen what you need. It's slow, but nothing is lost for good.</li>
+  </ul>
+
+  <h2>6. Last resort: the Sessions folder</h2>
+  <p>Chrome writes session state to timestamped files named <code>Session_&hellip;</code> and <code>Tabs_&hellip;</code> in a <code>Sessions</code> folder in your profile. If a crash left the newest pair empty, an older pair may still hold your windows. This is advanced and doesn't always work.</p>
+  <ol>
+    <li>Open <code>chrome://version</code> and note the <strong>Profile Path</strong>. Typical locations: Windows <code>%LOCALAPPDATA%\Google\Chrome\User Data\Default\Sessions</code>, Mac <code>~/Library/Application Support/Google/Chrome/Default/Sessions</code>, Linux <code>~/.config/google-chrome/Default/Sessions</code>.</li>
+    <li><strong>Quit Chrome completely</strong> (on Windows also the tray icon).</li>
+    <li><strong>Copy the whole <code>Sessions</code> folder</strong> to your Desktop. Work only on the original after you have that copy.</li>
+    <li>In the original, move the newest <code>Session_</code> and <code>Tabs_</code> files out of the folder (sort by date modified) so an older pair becomes the newest.</li>
+    <li>Make sure <strong>Continue where you left off</strong> is on, then start Chrome.</li>
+  </ol>
+  <p>If the right windows appear, save them straight away (see below). If not, quit Chrome and put the folder back from your copy.</p>
+
+  <h2>7. If you used OneTab or Session Buddy</h2>
+  <p>Extensions keep their lists inside the same profile, in their own folders. If a tab saver's list is what disappeared, follow <a href="../recover-lost-tabs/">the OneTab and Session Buddy recovery guide</a> instead, and don't uninstall the extension first.</p>
+
+  <h2>8. Stop it from happening again</h2>
+  <ul>
+    <li>Turn on <strong>Continue where you left off</strong> (step 4).</li>
+    <li>Save sessions you care about with a tab saver that keeps its own backups, and export a copy to a file outside Chrome now and then.</li>
+    <li>Don't treat open tabs as storage: bookmark or save anything you'd hate to lose.</li>
+  </ul>
+
+  <div class="aside">
+    <strong>About Tab Ark.</strong> I make Tab Ark, a free tab saver that saves a window in one click and keeps automatic local snapshots, a previous good copy of your data, and a 7-day trash. It can import a OneTab "URL | title" export, and nothing leaves your device. <a href="../#install">Download v1.0.0 and see the install steps</a> <span class="muted">(manual install for now; store listings are not live yet).</span>
+  </div>
+  <p class="muted">Last checked December 2026. Menus and file names are as of recent Chrome versions on desktop and can differ on yours. Session-file recovery is not guaranteed.</p>
+</main>
+<footer>
+  <span>Tab Ark is an independent project and is not affiliated with OneTab, Session Buddy, Toby, or Google.</span>
+  <a href="../">Tab Ark</a>
+  <a href="../privacy/">Privacy policy</a>
+</footer>
+</body>
+</html>
