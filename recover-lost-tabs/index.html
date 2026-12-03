@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneTab or Session Buddy lost my tabs: how to get them back</title>
+<meta name="description" content="Saved tabs gone after an update, crash or restart? Where OneTab and Session Buddy keep their data in Chrome, what to copy first, and what not to do.">
+<link rel="icon" href="../icon.png" type="image/png">
+<style>
+  :root { --bg:#f3f6f4; --paper:#fff; --ink:#1b1f24; --muted:#5b6573; --line:#dce3df; --brand:#1f6f5c; --brand-soft:#e5f2ee; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); line-height:1.65; }
+  a { color:var(--brand); }
+  header, footer, main { width:min(820px, calc(100% - 40px)); margin:0 auto; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; gap:16px; }
+  .brand { display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; font-weight:700; font-size:18px; }
+  .brand img { width:36px; height:36px; }
+  nav { display:flex; gap:18px; font-size:15px; } nav a { color:var(--muted); text-decoration:none; }
+  main { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:28px clamp(18px,4vw,44px) 36px; }
+  h1 { font-size:clamp(28px,4.5vw,38px); line-height:1.2; letter-spacing:-0.02em; margin:0 0 12px; }
+  h2 { margin-top:34px; font-size:22px; }
+  code { background:#eef2f0; padding:1px 5px; border-radius:5px; font-size:0.92em; word-break:break-all; }
+  .warn { background:#fff6e5; border:1px solid #f1d9a8; border-radius:12px; padding:14px 18px; }
+  .aside { background:var(--brand-soft); border-radius:12px; padding:14px 18px; margin-top:34px; }
+  .muted { color:var(--muted); font-size:14px; }
+  footer { color:var(--muted); font-size:14px; padding:26px 0 40px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../icon.png" alt="">Tab Ark</a>
+  <nav><a href="../privacy/">Privacy policy</a></nav>
+</header>
+<main>
+  <h1>OneTab or Session Buddy lost my tabs: how to get them back</h1>
+  <p>If your saved tab list is suddenly empty after an extension update, a Chrome update, a crash, or a restart, the data is often still on your disk. Your best chance is to <strong>stop and copy it before anything overwrites it</strong>.</p>
+
+  <div class="warn">
+    <strong>Do these three things first</strong>
+    <ol>
+      <li><strong>Don't uninstall or reinstall the extension.</strong> Chrome deletes an extension's local data when you remove it.</li>
+      <li><strong>Quit Chrome completely</strong> (all windows, and the background icon on Windows).</li>
+      <li><strong>Copy the whole data folder</strong> (listed below) somewhere safe, like your Desktop or a USB drive. Work only on copies.</li>
+    </ol>
+  </div>
+
+  <h2>1. Find your Chrome profile folder</h2>
+  <p>Open <code>chrome://version</code> and look at <strong>Profile Path</strong>. The usual defaults are:</p>
+  <ul>
+    <li>Windows: <code>C:\Users\YOU\AppData\Local\Google\Chrome\User Data\Default</code></li>
+    <li>Mac: <code>~/Library/Application Support/Google/Chrome/Default</code></li>
+    <li>Linux: <code>~/.config/google-chrome/Default</code></li>
+  </ul>
+  <p>If you use more than one Chrome profile, the folder may be named <code>Profile 1</code>, <code>Profile 2</code> and so on.</p>
+
+  <h2>2. OneTab: where the lists live</h2>
+  <p>OneTab's extension ID is <code>chphlpgkkbolifaimnlloiipkdnihall</code>. Search your profile folder for that ID. Depending on the version, your lists are in one of these:</p>
+  <ul>
+    <li>Newer versions (2.x): <code>IndexedDB/chrome-extension_chphlpgkkbolifaimnlloiipkdnihall_0.indexeddb.leveldb</code></li>
+    <li>Older versions (1.x): <code>Local Extension Settings/chphlpgkkbolifaimnlloiipkdnihall</code></li>
+  </ul>
+  <p>Copy both folders if they exist. Users who recovered lists after the 2.x update report that the tab URLs sat in the larger <code>.ldb</code> or <code>.log</code> files there. You can peek at them in a text editor to check that links are inside, but <strong>never save or edit them</strong>, because that corrupts them.</p>
+  <p>To put data back: quit Chrome, replace the <em>entire</em> folder with your copy (not single files), then start Chrome. Data from the old 1.x format won't load in 2.x; one Reddit user got their links back by loading the old 1.x version unpacked in developer mode, restoring the old folder, then exporting the list. (<a href="https://www.reddit.com/r/chrome/comments/1rctjx8/how_to_recover_onetab_lost_tabs_after_the_new/">Their write-up on r/chrome</a>.)</p>
+  <p>Once your tabs are back, use OneTab's <strong>Export URLs</strong> right away and keep that text file somewhere outside Chrome.</p>
+
+  <h2>3. Session Buddy: where the sessions live</h2>
+  <p>Session Buddy's ID is <code>edacconmaakjimmfgnblocblbcdcpbko</code>. Its <a href="https://sessionbuddy.com/data-location-v4/">official data-location guide</a> says version 4 keeps everything in the profile's <code>IndexedDB</code> folder:</p>
+  <ul>
+    <li><code>chrome-extension_edacconmaakjimmfgnblocblbcdcpbko_0.indexeddb.leveldb</code> (main data)</li>
+    <li><code>chrome-extension_edacconmaakjimmfgnblocblbcdcpbko_0.indexeddb.blob</code> (if present, it's needed too)</li>
+  </ul>
+  <p>Back up or restore <strong>both folders together</strong>, never individual <code>.ldb</code> files. If you made a Session Buddy backup file earlier, use the gear menu's <strong>Restore</strong>, which brings back collections <em>and</em> history (Import only brings collections). See <a href="https://sessionbuddy.com/restore/">Session Buddy's Restore help</a>.</p>
+
+  <h2>4. If the folder is already empty</h2>
+  <ul>
+    <li>Windows: right-click the folder → <strong>Properties → Previous Versions</strong>, if File History or restore points are on.</li>
+    <li>Mac: restore the folder from <strong>Time Machine</strong>.</li>
+    <li>A recent full-disk or cloud backup of your user folder may also contain it.</li>
+    <li>Chrome's own history (<code>chrome://history</code>) and synced tabs on other devices can help you rebuild part of a list.</li>
+  </ul>
+
+  <h2>5. Stop it from happening again</h2>
+  <p>Whatever tab saver you use, export your lists on a schedule and keep the file outside the browser profile. A copy that lives only inside one extension's storage can disappear with one bad update.</p>
+
+  <div class="aside">
+    <strong>Why this page exists.</strong> I make Tab Ark, a free Chrome tab saver built after reading many reviews like the ones above. It keeps automatic local snapshots, a previous good copy of your data, and a 7-day trash, and it can import a OneTab "URL | title" export. Nothing is uploaded. <a href="../">More about Tab Ark</a> <span class="muted">(Chrome Web Store listing coming soon.)</span>
+  </div>
+  <p class="muted">Last checked December 2026. Folder names come from the extensions' own help pages and user reports; extensions can change how they store data in any update.</p>
+</main>
+<footer>
+  <span>Tab Ark is an independent project and is not affiliated with OneTab, Session Buddy, Toby, or Google.</span>
+  <a href="../privacy/">Privacy policy</a>
+</footer>
+</body>
+</html>

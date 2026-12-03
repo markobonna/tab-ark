@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://markobonna.github.io/tab-ark/sitemap.xml
